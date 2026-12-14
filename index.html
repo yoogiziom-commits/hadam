@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Łaska Pańska — Prototyp gry planszowej</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="stained-glass.css">
+</head>
+<body>
+
+  <!-- GÓRNY PASEK -->
+  <header class="top-bar">
+    <div class="brand">
+      <span style="font-size:26px;">👑</span>
+      <h1>Łaska Pańska</h1>
+      <span id="turnBadge" class="turn-badge">Przygotowanie...</span>
+    </div>
+    <div class="top-bar-actions">
+      <button class="btn-secondary" onclick="LP.toggleDebug()">🛠️ Panel Testerski</button>
+      <button onclick="LP.openModal('setupModal')">🔄 Nowa gra</button>
+    </div>
+  </header>
+
+  <!-- GŁÓWNA PLANSZA -->
+  <main class="board-layout">
+
+    <!-- LEWA KOLUMNA: Tytuły Rady Królewskiej -->
+    <aside class="panel">
+      <div class="panel-header">
+        <h3>👑 Tytuły Rady Królewskiej</h3>
+      </div>
+      <div id="titlesList" class="titles-list"></div>
+
+      <!-- Zwijany Panel Testerski -->
+      <div id="debugDrawer" class="debug-drawer hidden">
+        <strong style="color:#90caf9;">🛠️ Panel Testerski (aktywny gracz)</strong>
+        <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:6px;">
+          <button onclick="LP.debugAddRes('coins', 3)">+3🪙</button>
+          <button onclick="LP.debugAddRes('raw', 3)">+3🪵</button>
+          <button onclick="LP.debugAddRes('luxury', 2)">+2💎</button>
+          <button onclick="LP.debugAddRes('influenceTokens', 2)">+2⭐</button>
+          <button onclick="LP.debugAddRes('influenceTokens', -2)">-2⭐</button>
+          <button class="btn-purple" onclick="LP.debugTriggerEvent()">⚡ Wyzwól Wydarzenie</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ŚRODKOWA KOLUMNA: Tor Dworu + 4 Talie Prowincji + Strefa Gracza -->
+    <section>
+      <!-- Tor Królewskiego Dworu -->
+      <div class="panel">
+        <div class="panel-header">
+          <h3>🏰 Tor Królewskiego Dworu (cel: poziom 10)</h3>
+          <span style="font-size:11px;color:#d7c099;">Start: 2 graczy → 0 | 3 graczy → 2 | 4 graczy → 4</span>
+        </div>
+        <div id="courtTrack" class="court-track"></div>
+      </div>
+
+      <!-- 4 Talie Prowincji -->
+      <div class="panel" style="margin-top:12px;">
+        <div class="panel-header">
+          <h3>🏛️ Talie Prowincji (Zakupy i Przerzucanie)</h3>
+          <span style="font-size:11px;color:#d7c099;">Kupione karty trafiają do decku na koniec tury • 2× przerzucenie bez zakupu = auto-PASS</span>
+        </div>
+        <div id="provincesGrid" class="provinces-grid"></div>
+      </div>
+
+      <!-- Przegląd wszystkich baronów -->
+      <div id="playersStrip" class="players-strip"></div>
+
+      <!-- Strefa Aktywnego Gracza -->
+      <div class="active-zone">
+        <div class="panel-header">
+          <h3 id="activePlayerTitle">Strefa gracza</h3>
+        </div>
+        <div id="actionToolbar" class="action-toolbar"></div>
+
+        <div class="zone-subtitle">🃏 Karty na ręce (Wybuduj lub odrzuć za +1🪙)</div>
+        <div id="activeHand" class="cards-row"></div>
+
+        <div class="zone-subtitle">🏗️ Wybudowane w tej turze (Wpływ + Produkcja + Walka)</div>
+        <div id="activeBuilt" class="cards-row"></div>
+      </div>
+    </section>
+
+    <!-- PRAWA KOLUMNA: Humory Monarchy + Dziennik Dworski -->
+    <aside style="display:flex;flex-direction:column;gap:12px;">
+      <div class="panel">
+        <div class="panel-header">
+          <h3>🎭 Humory Monarchy</h3>
+        </div>
+        <div id="moodsBox" class="moods-box"></div>
+      </div>
+
+      <div class="panel" style="flex:1;">
+        <div class="panel-header">
+          <h3>📜 Dziennik Dworski</h3>
+        </div>
+        <div id="gameLog" class="game-log"></div>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- MODAL: NOWA GRA (SETUP) -->
+  <div id="setupModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:460px;">
+      <h2>👑 Łaska Pańska — Nowa rozgrywka</h2>
+      <p style="font-size:13px;color:#dfc696;margin-top:0;">
+        Witrażowy prototyp planszówki do testowania grywalności. Każdy baron zaczyna z 5 kartami bazowymi i 3 monetami.
+      </p>
+      <div style="margin:12px 0;">
+        <label style="font-weight:700;">Liczba baronów:
+          <select id="playerCountSelect" onchange="LP.updateSetupPlayerInputs()" style="margin-left:8px;padding:4px 8px;">
+            <option value="2">2 graczy (start na polu 0)</option>
+            <option value="3" selected>3 graczy (start na polu 2)</option>
+            <option value="4">4 graczy (start na polu 4)</option>
+          </select>
+        </label>
+      </div>
+      <div id="playerNamesContainer" style="margin:10px 0;"></div>
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;margin-top:10px;cursor:pointer;">
+        <input type="checkbox" id="hotSeatCheck">
+        Tryb Hot-Seat z ekranem „Zasłoń karty” między ruchami
+      </label>
+      <div class="modal-actions">
+        <button class="btn-success" onclick="LP.startFromSetup()">🏰 Rozpocznij grę!</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: NAJAZD -->
+  <div id="raidModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h2>⚔️ Przebieg Najazdu</h2>
+      <div id="raidModalBody"></div>
+      <div id="raidModalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: UNIWERSALNY WYBÓR / HANDEL / WYDARZENIE -->
+  <div id="choiceModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h2 id="choiceModalTitle">Wybór</h2>
+      <div id="choiceModalBody"></div>
+      <div id="choiceModalActions" class="modal-actions"></div>
+    </div>
+  </div>
+
+  <!-- SKRYPTY GRY -->
+  <script src="cards.js"></script>
+  <script src="events.js"></script>
+  <script src="moods.js"></script>
+  <script src="titles.js"></script>
+  <script src="state.js"></script>
+  <script src="turn.js"></script>
+  <script src="actions.js"></script>
+  <script src="raid.js"></script>
+  <script src="renderer.js"></script>
+  <script src="modals.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

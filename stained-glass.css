@@ -1,0 +1,354 @@
+/* css/stained-glass.css
+   Stylistyka kart: 1. WITRAŻ ŚREDNIOWIECZNY (ołowiane ramy, kolorowe szkło, pergamin, wstęgi) */
+
+.sg-card {
+  position: relative;
+  width: 196px;
+  min-width: 196px;
+  background: #121010;
+  border: 4px solid #0b0909;
+  border-radius: 14px;
+  box-shadow:
+    0 6px 16px rgba(0, 0, 0, 0.55),
+    inset 0 0 0 2px #3b2f24;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  user-select: none;
+  color: #1c140e;
+  font-family: 'Georgia', 'Times New Roman', serif;
+}
+
+.sg-card:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 24px rgba(0, 0, 0, 0.7),
+    0 0 0 2px #e8c166;
+}
+
+.sg-card.compact {
+  width: 158px;
+  min-width: 158px;
+}
+
+.sg-card.clickable {
+  cursor: pointer;
+}
+
+.sg-card.selected {
+  box-shadow: 0 0 0 3px #ffd54f, 0 10px 22px rgba(255, 213, 79, 0.4);
+  transform: translateY(-6px);
+}
+
+/* Witrażowa ramka boczna (kolorowe szkiełka) */
+.sg-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 5px solid transparent;
+  border-radius: 10px;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 215, 100, 0.35) 0 12px,
+      rgba(15, 15, 15, 0.9) 12px 15px,
+      rgba(70, 140, 230, 0.35) 15px 27px,
+      rgba(15, 15, 15, 0.9) 27px 30px
+    ) border-box;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) padding-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* Górna wstęga frakcji */
+.sg-ribbon {
+  position: relative;
+  z-index: 4;
+  margin: 6px 14px -10px;
+  padding: 3px 8px;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: #fff8e1;
+  border: 2px solid #14100d;
+  border-radius: 4px;
+  box-shadow: 0 3px 6px rgba(0, 0, 0, 0.55);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.sg-card[data-faction="chlopstwo"] .sg-ribbon   { background: linear-gradient(180deg, #43a047, #1b5e20); }
+.sg-card[data-faction="mieszczanstwo"] .sg-ribbon { background: linear-gradient(180deg, #fbc02d, #c68400); color: #1f1404; text-shadow: none; }
+.sg-card[data-faction="rycerstwo"] .sg-ribbon   { background: linear-gradient(180deg, #d32f2f, #7f0000); }
+.sg-card[data-faction="kler"] .sg-ribbon        { background: linear-gradient(180deg, #8e24aa, #4a148c); }
+.sg-card[data-faction="base"] .sg-ribbon        { background: linear-gradient(180deg, #8d6e63, #4e342e); }
+
+/* Okno witrażowe z ilustracją */
+.sg-art-window {
+  position: relative;
+  height: 92px;
+  margin: 0 8px;
+  border: 3px solid #111;
+  border-radius: 44px 44px 6px 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.55);
+}
+
+.sg-card.compact .sg-art-window {
+  height: 70px;
+}
+
+/* Promieniste witrażowe tła dla każdej frakcji */
+.sg-card[data-faction="chlopstwo"] .sg-art-window {
+  background:
+    repeating-conic-gradient(from -15deg at 50% 42%,
+      #66bb6a 0deg 20deg, #111 20deg 22deg,
+      #ffd54f 22deg 42deg, #111 42deg 44deg,
+      #2e7d32 44deg 64deg, #111 64deg 66deg,
+      #81d4fa 66deg 86deg, #111 86deg 88deg);
+}
+
+.sg-card[data-faction="mieszczanstwo"] .sg-art-window {
+  background:
+    repeating-conic-gradient(from 0deg at 50% 42%,
+      #ffca28 0deg 22deg, #111 22deg 24deg,
+      #ff8f00 24deg 46deg, #111 46deg 48deg,
+      #42a5f5 48deg 70deg, #111 70deg 72deg,
+      #ffe082 72deg 94deg, #111 94deg 96deg);
+}
+
+.sg-card[data-faction="rycerstwo"] .sg-art-window {
+  background:
+    repeating-conic-gradient(from 10deg at 50% 42%,
+      #ef5350 0deg 20deg, #111 20deg 22deg,
+      #ffca28 22deg 42deg, #111 42deg 44deg,
+      #1e88e5 44deg 64deg, #111 64deg 66deg,
+      #b71c1c 66deg 86deg, #111 86deg 88deg);
+}
+
+.sg-card[data-faction="kler"] .sg-art-window {
+  background:
+    repeating-conic-gradient(from -5deg at 50% 42%,
+      #ab47bc 0deg 22deg, #111 22deg 24deg,
+      #ffd54f 24deg 46deg, #111 46deg 48deg,
+      #5e35b1 48deg 70deg, #111 70deg 72deg,
+      #ce93d8 72deg 94deg, #111 94deg 96deg);
+}
+
+.sg-art-emoji {
+  font-size: 42px;
+  line-height: 1;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.75));
+  z-index: 2;
+  background: radial-gradient(circle, rgba(255, 250, 230, 0.85) 0%, rgba(255, 250, 230, 0) 70%);
+  padding: 6px;
+  border-radius: 50%;
+}
+
+.sg-card.compact .sg-art-emoji {
+  font-size: 32px;
+}
+
+/* Symbol Wydarzenia na karcie prowincji */
+.sg-event-badge {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  z-index: 5;
+  background: #1a120b;
+  color: #ffd54f;
+  border: 2px solid #ffd54f;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+  title: 'Wyzwala Kartę Wydarzenia!';
+}
+
+/* Pasek statystyk między witrażem a pergaminem */
+.sg-stats-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px;
+  padding: 4px 8px 2px;
+  margin-top: -10px;
+  z-index: 4;
+  flex-wrap: wrap;
+}
+
+.sg-pill {
+  background: linear-gradient(180deg, #f3e2bc, #d7b97c);
+  border: 2px solid #1c140e;
+  border-radius: 6px;
+  padding: 1px 5px;
+  font-size: 10px;
+  font-weight: 700;
+  color: #211509;
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+  white-space: nowrap;
+}
+
+.sg-pill.influence {
+  background: linear-gradient(180deg, #ce93d8, #8e24aa);
+  color: #fff;
+}
+
+.sg-pill.prod {
+  background: linear-gradient(180deg, #c5e1a5, #7cb342);
+  color: #142608;
+}
+
+/* Pergaminowa część dolna */
+.sg-parchment {
+  background: linear-gradient(180deg, #f6ead0 0%, #e7d3a7 100%);
+  margin: 4px 8px 8px;
+  padding: 6px 7px 7px;
+  border: 2px solid #1b130d;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+  box-shadow: inset 0 0 10px rgba(110, 75, 30, 0.25);
+}
+
+.sg-title {
+  font-size: 12.5px;
+  font-weight: 900;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #1c1209;
+  border-bottom: 1.5px solid rgba(40, 25, 10, 0.3);
+  padding-bottom: 3px;
+}
+
+.sg-effect {
+  font-size: 10.5px;
+  line-height: 1.3;
+  color: #261a0f;
+  text-align: center;
+}
+
+.sg-flavor {
+  font-size: 9.5px;
+  font-style: italic;
+  line-height: 1.25;
+  color: #5d4630;
+  text-align: center;
+  margin-top: auto;
+  padding-top: 3px;
+  border-top: 1px dashed rgba(90, 65, 35, 0.25);
+}
+
+.sg-card-actions {
+  display: flex;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.sg-card-actions button {
+  flex: 1;
+  font-size: 10.5px;
+  padding: 4px 6px;
+}
+
+/* === PEŁNA KARTA Z GRAFIKI (JPG WITRAŻOWY + NAŁOŻONE PRZYCISKI) === */
+.img-card {
+  position: relative;
+  width: 210px;
+  min-width: 210px;
+  aspect-ratio: 2 / 3;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #120e0b;
+  border: 3px solid #0b0806;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.65);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+  user-select: none;
+}
+
+.img-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.8), 0 0 0 2px #ffd54f;
+  z-index: 5;
+}
+
+.img-card.compact {
+  width: 152px;
+  min-width: 152px;
+}
+
+.img-card-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  cursor: zoom-in;
+}
+
+.img-card-overlay {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 24px 8px 8px;
+  background: linear-gradient(180deg, rgba(12, 8, 5, 0) 0%, rgba(12, 8, 5, 0.86) 45%, rgba(12, 8, 5, 0.96) 100%);
+  display: flex;
+  gap: 6px;
+  z-index: 4;
+}
+
+.img-card-overlay button {
+  flex: 1;
+  font-size: 11.5px;
+  padding: 5px 6px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.img-card-zoom-btn {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 5;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 13px;
+  background: rgba(20, 14, 9, 0.78);
+  color: #ffe082;
+  border: 1.5px solid #e8c166;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.85;
+}
+
+.img-card-zoom-btn:hover {
+  opacity: 1;
+}
+
+/* Lightbox powiększenia karty */
+.card-lightbox-img {
+  max-height: 82vh;
+  max-width: 90vw;
+  border-radius: 18px;
+  border: 4px solid #ffd54f;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9);
+  display: block;
+  margin: 0 auto;
+}
